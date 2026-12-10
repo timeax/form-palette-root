@@ -301,6 +301,7 @@ export type ShadcnCheckboxVariantProps<
     > & {
         id?: string;
         className?: string; // alias for groupClassName
+        style?: React.CSSProperties;
         name?: string; // optional: name for native form post in group mode
         "aria-describedby"?: string;
     };
@@ -565,6 +566,7 @@ const InnerShadcnCheckboxVariant = <TValue, TItem = CheckboxItem<TValue>>(
         checkboxClassName,
 
         className, // alias for groupClassName
+        style,
 
         singleLabel,
         singleDescription,
@@ -686,6 +688,7 @@ const InnerShadcnCheckboxVariant = <TValue, TItem = CheckboxItem<TValue>>(
                     paddingForDensity(density),
                     optGroupClassName ?? className,
                 )}
+                style={style}
                 {...restProps}
             >
                 <Checkbox
@@ -897,6 +900,9 @@ const InnerShadcnCheckboxVariant = <TValue, TItem = CheckboxItem<TValue>>(
         [onValue, disabled, groupValue, normalizedByValueKey, normalized, hasAnyTristate],
     );
 
+    const mergedGroupStyle =
+        groupStyle || style ? { ...groupStyle, ...style } : undefined;
+
     return (
         <div
             ref={ref}
@@ -908,9 +914,9 @@ const InnerShadcnCheckboxVariant = <TValue, TItem = CheckboxItem<TValue>>(
             aria-invalid={hasError || undefined}
             aria-required={required || undefined}
             data-slot="checkbox-group"
-            className={groupClasses}
-            style={groupStyle}
             {...restProps}
+            className={groupClasses}
+            style={mergedGroupStyle}
         >
             {normalized.map((item, index) => {
                 const effectiveTristate =

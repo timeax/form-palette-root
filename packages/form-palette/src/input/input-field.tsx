@@ -515,6 +515,11 @@ export function InputField<K extends VariantKey = VariantKey>(
             classes?.variant,
         ) || undefined;
 
+    const mergedVariantStyle =
+        mergedStyles.variant || (rest as any).style
+            ? { ...mergedStyles.variant, ...(rest as any).style }
+            : undefined;
+
     // Build tags content cluster (individual pills)
     const tagsContent = React.useMemo(() => {
         const items = (tags ?? []) as any[];
@@ -655,7 +660,7 @@ export function InputField<K extends VariantKey = VariantKey>(
                         size={effectiveSize}
                         density={effectiveDensity}
                         className={mergedVariantClass}
-                        style={{ ...mergedStyles.variant, ...(rest as any).style }}
+                        style={mergedVariantStyle}
                     />
                 </FieldContent>
             </FieldGroup>
@@ -944,7 +949,7 @@ export function InputField<K extends VariantKey = VariantKey>(
                                     size={effectiveSize}
                                     density={effectiveDensity}
                                     className={mergedVariantClass}
-                                    style={{ ...mergedStyles.variant, ...(rest as any).style }}
+                                    style={mergedVariantStyle}
                                 />
                             </FieldContent>
                         </FieldGroup>

@@ -235,6 +235,7 @@ export type ShadcnRadioVariantProps<
         id?: string;
         name?: string;
         className?: string; // alias for groupClassName
+        style?: React.CSSProperties;
         "aria-describedby"?: string;
     };
 
@@ -441,6 +442,7 @@ const InnerShadcnRadioVariant = <TValue, TItem = RadioItem<TValue>>(
         descriptionClassName,
 
         className, // alias for groupClassName
+        style,
         id,
 
         // passthrough to RadioGroup
@@ -541,6 +543,14 @@ const InnerShadcnRadioVariant = <TValue, TItem = RadioItem<TValue>>(
         descriptionTextSizeClass: descriptionTextSize(size),
     });
 
+    const mergedGroupStyle = React.useMemo<React.CSSProperties | undefined>(
+        () =>
+            groupStyle || style
+                ? { ...groupStyle, ...style }
+                : undefined,
+        [groupStyle, style]
+    );
+
     return (
         <RadioGroup
             ref={ref}
@@ -554,10 +564,10 @@ const InnerShadcnRadioVariant = <TValue, TItem = RadioItem<TValue>>(
             aria-describedby={ariaDescribedBy}
             aria-invalid={hasError || undefined}
             aria-required={required || undefined}
-            className={groupClasses}
-            style={groupStyle}
             data-slot="radio-group"
             {...restGroupProps}
+            className={groupClasses}
+            style={mergedGroupStyle}
         >
             {normalized.map((item, index) => {
                 const itemString = String(item.value);
